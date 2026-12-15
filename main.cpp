@@ -39,7 +39,8 @@ int main() {
         cout << "2. Search for a Bus Stop\n";
         cout << "3. Find Route (BFS)\n";
         cout << "4. Explore Connected Stops (DFS)\n";
-        cout << "5. Exit\n";
+cout << "5. Calculate Estimated Fare\n";
+cout << "6. Exit\n";
 
         cout << "\nEnter your choice: ";
 
@@ -131,7 +132,37 @@ int main() {
 
         else if (choice == 5) {
 
-            cout << "Thank you for using Sylhet Bus Route Finder!\n";
+            string start, destination;
+
+    cout << "Enter starting stop: ";
+    getline(cin, start);
+
+    cout << "Enter destination stop: ";
+    getline(cin, destination);
+
+    vector<int> path = busNetwork.bfsRoute(start, destination);
+
+    if (path.empty()) {
+        cout << "No route found!\n";
+    } else {
+        cout << "\n===== FARE CALCULATION =====\n";
+        cout << "Route: ";
+
+        for (int i = 0; i < path.size(); i++) {
+            cout << busNetwork.getStopName(path[i]);
+
+            if (i != path.size() - 1) {
+                cout << " -> ";
+            }
+        }
+
+        cout << "\nEstimated fare: "
+             << busNetwork.calculateFare(path)
+             << " BDT (sample)\n";
+    }
+}
+else if (choice == 6) {
+    cout << "Thank you for using Sylhet Bus Route Finder!\n";
 
         }
 
@@ -141,7 +172,7 @@ int main() {
 
         }
 
-    } while (choice != 5);
+    } while (choice != 6);
 
     return 0;
 }
